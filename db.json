@@ -1,0 +1,92 @@
+{
+  "eventos": [
+    {
+      "id": 1,
+      "titulo": "Tech Night: IA na prática",
+      "categoria": "Tecnologia",
+      "data": "18/09/2026",
+      "horario": "19:00",
+      "local": "Auditório Central",
+      "vagas": 180,
+      "palestrante": "Marina Costa",
+      "descricao": "Uma noite de demonstrações, aplicações reais e discussão sobre inteligência artificial no desenvolvimento de software."
+    },
+    {
+      "id": 2,
+      "titulo": "Workshop de React moderno",
+      "categoria": "Workshop",
+      "data": "21/09/2026",
+      "horario": "14:00",
+      "local": "Laboratório 3",
+      "vagas": 32,
+      "palestrante": "Rafael Mendes",
+      "descricao": "Hands-on de componentes, estado, efeitos e organização de aplicações React."
+    },
+    {
+      "id": 3,
+      "titulo": "Carreira em Produto Digital",
+      "categoria": "Carreira",
+      "data": "25/09/2026",
+      "horario": "18:30",
+      "local": "Sala Magna",
+      "vagas": 120,
+      "palestrante": "Camila Nunes",
+      "descricao": "Conversa sobre portfólio, mercado, entrevistas e caminhos profissionais em tecnologia."
+    },
+    {
+      "id": 4,
+      "titulo": "Hack Day UBM",
+      "categoria": "Competição",
+      "data": "03/10/2026",
+      "horario": "09:00",
+      "local": "Bloco C",
+      "vagas": 60,
+      "palestrante": "Equipe de Mentoria UBM",
+      "descricao": "Desafio colaborativo para transformar ideias em protótipos durante um dia inteiro."
+    },
+    {
+      "id": 5,
+      "titulo": "Git sem medo",
+      "categoria": "Oficina",
+      "data": "08/10/2026",
+      "horario": "15:00",
+      "local": "Laboratório 2",
+      "vagas": 25,
+      "palestrante": "João Ribeiro",
+      "descricao": "Oficina prática de Git, branches, pull requests e boas práticas de colaboração."
+    },
+    {
+      "id": 6,
+      "titulo": "Feira de Estágios & Trainee",
+      "categoria": "Carreira",
+      "data": "15/10/2026",
+      "horario": "10:00",
+      "local": "Pátio Coberto",
+      "vagas": 300,
+      "palestrante": "Empresas convidadas",
+      "descricao": "Encontro entre estudantes e empresas com oportunidades de estágio, trainee e primeiro emprego."
+    },
+    {
+      "id": 7,
+      "titulo": "UX para quem desenvolve",
+      "categoria": "Design",
+      "data": "22/10/2026",
+      "horario": "19:00",
+      "local": "Sala 204",
+      "vagas": 70,
+      "palestrante": "Bianca Alves",
+      "descricao": "Como decisões de interface, arquitetura de informação e acessibilidade impactam o software."
+    },
+    {
+      "id": 8,
+      "titulo": "Mostra de Projetos 2026",
+      "categoria": "Acadêmico",
+      "data": "29/10/2026",
+      "horario": "18:00",
+      "local": "Hall Principal",
+      "vagas": 250,
+      "palestrante": "Comunidade acadêmica UBM",
+      "descricao": "Exposição de projetos desenvolvidos pelos estudantes ao longo do semestre."
+    }
+  ]
+}
