@@ -33,7 +33,14 @@ function Header({ onNavegar }) {
         {/* ALTERADO (Aula 12, Etapa 3): só o ADMIN vê o que só ele pode fazer.
             usuario?.perfil: o ?. evita o erro quando usuario é null (visitante) */}
         {usuario?.perfil === "ADMIN" && (
-          <button type="button" onClick={() => onNavegar("novo-evento")}>Novo evento</button>
+          <>
+            <button type="button" onClick={() => onNavegar("novo-evento")}>Novo evento</button>
+            <button type="button" onClick={() => onNavegar("admin")}>Painel</button> {/* NOVO (Etapa 4) */}
+          </>
+        )}
+        {/* NOVO (Aula 12, Etapa 4): qualquer perfil logado tem as suas inscrições */}
+        {usuario && (
+          <button type="button" onClick={() => onNavegar("minhas-inscricoes")}>Minhas inscrições</button>
         )}
         <a href="#sobre">Sobre</a>
       </nav>
