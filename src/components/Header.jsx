@@ -1,11 +1,20 @@
 import React from "react";
 import { useSessao } from "../contexto/SessaoContext"; // NOVO (Aula 12)
 
-function Header() {
+function Header({ onNavegar }) {
   // NOVO (Aula 12): o Header lê a sessão direto do contexto — sem props.
   // É o equivalente local do Layout.jsx do roteiro (que não existe aqui):
   // a moldura do portal é este Header, desenhado pelo App em toda tela.
   const { usuario, carregando, sair } = useSessao();
+
+  // NOVO (Aula 12, Etapa 2): sai e volta para a lista pública. Sem
+  // react-router não há transição de rota: as duas mudanças de estado
+  // acontecem no mesmo clique e o React as desenha juntas — a tela
+  // protegida não chega a aparecer sem usuário.
+  function encerrarSessao() {
+    sair();
+    onNavegar("agenda");
+  }
 
   return (
     <header className="site-header">
@@ -18,25 +27,38 @@ function Header() {
       </a>
 
       <nav className="nav" aria-label="Navegação principal">
-        <a href="#agenda">Agenda</a>
+        {/* ADAPTADO (Aula 12): sem NavLink, a Agenda é um botão que troca a
+            tela — o href="#agenda" não voltaria da tela de login */}
+        <button type="button" onClick={() => onNavegar("agenda")}>Agenda</button>
         <a href="#sobre">Sobre</a>
       </nav>
 
       <a className="header-action" href="#agenda">Ver eventos <span>↗</span></a>
 
-      {/* NOVO (Aula 12): a área da sessão, à direita do menu.
-          Enquanto a sessão é conferida, não mostra nada (evita o "pisca").
-          Nesta etapa a agenda é a única tela e é pública: sair só encerra
-          a sessão — a navegação para a lista entra na Etapa 2, com a
-          troca de telas do App. */}
-      {!carregando && usuario && (
+      {/* NOVO (Aula 12, Etapa 2): a área da sessão passa a ter as duas
+          situações — o ternário substitui a da Etapa 1 */}
+      {!carregando && (
         <div className="sessao">
-          <span className="sessao-usuario">
-            Olá, {usuario.nome} <small>{usuario.perfil}</small>
-          </span>
-          <button type="button" className="sessao-sair" onClick={sair}>
-            Sair
-          </button>
+          {usuario ? (
+            <>
+              <span className="sessao-usuario">
+                Olá, {usuario.nome} <small>{usuario.perfil}</small>
+              </span>
+              <button type="button" className="sessao-sair" onClick={encerrarSessao}>
+                Sair
+              </button>
+            </>
+          ) : (
+            <>
+              {/* NOVO (Aula 12, Etapa 2): o visitante vê as portas de entrada */}
+              <button type="button" className="sessao-entrar" onClick={() => onNavegar("login")}>
+                Entrar
+              </button>
+              <button type="button" className="sessao-entrar" onClick={() => onNavegar("cadastro")}>
+                Criar conta
+              </button>
+            </>
+          )}
         </div>
       )}
     </header>

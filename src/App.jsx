@@ -1,8 +1,10 @@
-import React, { useEffect, useMemo, useState } from "react";
+import React, { useCallback, useEffect, useMemo, useState } from "react";
 import axios from "axios";
 import Header from "./components/Header";
 import EventoCard from "./components/EventoCard";
 import Rodape from "./components/Rodape";
+import Login from "./pages/Login"; // NOVO (Aula 12)
+import Cadastro from "./pages/Cadastro"; // NOVO (Aula 12)
 import "./App.css";
 
 const API_URL = "http://localhost:3001/eventos";
@@ -13,6 +15,25 @@ function App() {
   const [eventos, setEventos] = useState([]);
   const [carregando, setCarregando] = useState(true);
   const [erro, setErro] = useState(false);
+
+  // NOVO (Aula 12): a "tela" é a navegação local do portal — sem react-router
+  // (pacote não instalado; ver RELATORIO_AULA_12.md), o App decide qual tela
+  // desenhar: "agenda" é a lista; "login" e "cadastro" entram nesta etapa;
+  // as telas protegidas entram nas Etapas 3 e 4.
+  const [tela, setTela] = useState("agenda");
+  // para onde voltar depois do login/cadastro — e de onde o usuário veio
+  // (a tela protegida que mandou ao login, para o aviso azul)
+  const [destino, setDestino] = useState("agenda");
+  const [origem, setOrigem] = useState(null);
+
+  // estável (useCallback): as telas dependem dela em useEffect
+  const irPara = useCallback((novaTela, proximoDestino) => {
+    if (novaTela === "login" || novaTela === "cadastro") {
+      setDestino(proximoDestino ?? "agenda");
+      setOrigem(proximoDestino ?? null);
+    }
+    setTela(novaTela);
+  }, []);
 
   async function carregarEventos() {
     setCarregando(true);
@@ -81,9 +102,14 @@ function App() {
 
   return (
     <div className="app-shell">
-      <Header />
+      <Header onNavegar={irPara} />
 
-      <main>
+      {tela === "login" ? (
+        <Login destino={destino} de={origem} onNavegar={irPara} />
+      ) : tela === "cadastro" ? (
+        <Cadastro destino={destino} onNavegar={irPara} />
+      ) : (
+        <main>
         <section className="hero">
           <div className="hero-glow hero-glow-one" />
           <div className="hero-glow hero-glow-two" />
@@ -167,7 +193,8 @@ function App() {
             </div>
           )}
         </section>
-      </main>
+        </main>
+      )}
 
       <Rodape />
     </div>
