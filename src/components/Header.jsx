@@ -30,6 +30,11 @@ function Header({ onNavegar }) {
         {/* ADAPTADO (Aula 12): sem NavLink, a Agenda é um botão que troca a
             tela — o href="#agenda" não voltaria da tela de login */}
         <button type="button" onClick={() => onNavegar("agenda")}>Agenda</button>
+        {/* ALTERADO (Aula 12, Etapa 3): só o ADMIN vê o que só ele pode fazer.
+            usuario?.perfil: o ?. evita o erro quando usuario é null (visitante) */}
+        {usuario?.perfil === "ADMIN" && (
+          <button type="button" onClick={() => onNavegar("novo-evento")}>Novo evento</button>
+        )}
         <a href="#sobre">Sobre</a>
       </nav>
 

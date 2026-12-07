@@ -386,3 +386,62 @@ tamanho do conteúdo */
    .sessao-entrar:hover {
      color: var(--lime);
    }
+
+/* ================= NOVO (Aula 12, Etapa 3): telas conforme o perfil ================= */
+/* BASE (Aula 12): .aviso e .voltar não existiam neste App.css — o roteiro os
+   pressupõe das Aulas 05–06; definições mínimas para a RotaProtegida */
+.aviso {
+  max-width: 560px;
+  margin: 32px auto;
+  padding: 16px;
+  color: #475569;
+}
+
+.voltar {
+  background: none;
+  border: none;
+  padding: 0;
+  color: #1e2761;
+  font-weight: 600;
+  font-size: inherit;
+  cursor: pointer;
+}
+
+/* "Acesso negado": a versão em tela do 403 */
+.acesso-negado h2 {
+  margin: 0 0 8px;
+  color: #b91c1c;
+}
+
+  /* o convite ao visitante, no lugar da ficha de inscrição */
+  .convite-login {
+    margin: 0;
+    padding: 12px;
+    background: #eef2ff;
+    border-left: 4px solid #1e2761;
+    color: #1e2761;
+    border-radius: 4px;
+  }
+
+  .convite-login a {
+    color: #1e2761;
+    font-weight: 700;
+  }
+
+  /* ADAPTADO (Aula 12): sem react-router, o convite usa botões com a mesma
+     cara dos links do original */
+  .convite-login .link {
+    background: none;
+    border: none;
+    padding: 0;
+    color: #1e2761;
+    font-weight: 700;
+    font-size: inherit;
+    cursor: pointer;
+  }
+
+  /* "Você será inscrito como Ana Souza (...)" */
+  .inscricao-quem {
+    margin: 0;
+    color: #334155;
+  }

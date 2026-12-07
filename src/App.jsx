@@ -5,6 +5,8 @@ import EventoCard from "./components/EventoCard";
 import Rodape from "./components/Rodape";
 import Login from "./pages/Login"; // NOVO (Aula 12)
 import Cadastro from "./pages/Cadastro"; // NOVO (Aula 12)
+import NovoEvento from "./pages/NovoEvento";
+import RotaProtegida from "./components/RotaProtegida"; // NOVO (Aula 12, Etapa 3)
 import "./App.css";
 
 const API_URL = "http://localhost:3001/eventos";
@@ -108,6 +110,11 @@ function App() {
         <Login destino={destino} de={origem} onNavegar={irPara} />
       ) : tela === "cadastro" ? (
         <Cadastro destino={destino} onNavegar={irPara} />
+      ) : tela === "novo-evento" ? (
+        {/* NOVO (Aula 12, Etapa 3): o formulário de cadastro (Aula 9) agora é do ADMIN */}
+        <RotaProtegida perfis={["ADMIN"]} tela="novo-evento" onNavegar={irPara}>
+          <NovoEvento onCriado={() => irPara("agenda")} />
+        </RotaProtegida>
       ) : (
         <main>
         <section className="hero">

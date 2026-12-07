@@ -1,6 +1,5 @@
 // src/pages/NovoEvento.jsx — o formulário de cadastro (/eventos/novo)
 import { useState } from "react";
-import { useNavigate } from "react-router";
 import { criarEvento } from "../servicos/eventos"; // ALTERADO (Aula 10)
 
 // as opções do select: os mesmos tipos que a API aceita
@@ -30,11 +29,13 @@ function paraDataBr(iso) {
   return `${dia}/${mes}/${ano}`;
 }
 
-function NovoEvento() {
+// ADAPTADO (Aula 12): sem react-router (não instalado), não há useNavigate:
+// o App passa onCriado, chamado com o evento criado — sem a página de
+// detalhe, o retorno é a lista (o roteiro navegaria ao evento criado).
+function NovoEvento({ onCriado }) {
   const [form, setForm] = useState(FORM_VAZIO);
   const [erros, setErros] = useState([]); // mensagens vindas da API
   const [enviando, setEnviando] = useState(false); // trava o botão
-  const navigate = useNavigate(); // navegar por código, sem Link
 
   // UMA função para todos os campos: o name diz qual campo mudou
   function alterarCampo(e) {
@@ -55,7 +56,7 @@ function NovoEvento() {
         vagas: Number(form.vagas), // o input devolve texto: "30" -> 30
       });
       // 201: a API devolveu o evento criado, já com o id do banco
-      navigate(`/eventos/${criado.id}`);
+      onCriado?.(criado); // ADAPTADO (Aula 12): o App decide para onde ir
     } catch (erro) {
       if (erro.response?.status === 400) {
         setErros(erro.response.data.detalhes); // a lista do servidor

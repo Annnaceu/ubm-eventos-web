@@ -1,26 +1,25 @@
 // src/components/FormularioInscricao.jsx — a ficha de inscrição de UM evento
+// ALTERADO (Aula 12): sem campos — quem se inscreve é o usuário da sessão
+// ADAPTADO do roteiro: sem react-router (não instalado neste portal — ver
+// RELATORIO_AULA_12.md), o convite usa onNavegar com a tela de retorno em
+// `de` (a página de detalhe não existe aqui; o retorno é a agenda).
 import { useState } from "react";
 import { inscrever } from "../servicos/eventos";
 import { mensagensDeErro } from "../servicos/api";
-
-// a ficha começa vazia: UM objeto, um campo para cada input (como na Aula 9)
-const INSCRICAO_VAZIA = { nome: "", email: "" };
+import { useSessao } from "../contexto/SessaoContext"; // NOVO (Aula 12)
 
 // props que vêm do pai (EventoDetalhe):
 //    eventoId    -> em qual evento inscrever
 //    esgotado    -> true quando não sobra vaga
 //    aoInscrever -> função do pai, chamada quando a API responde 201
-function FormularioInscricao({ eventoId, esgotado, aoInscrever }) {
-  const [form, setForm] = useState(INSCRICAO_VAZIA);
+//    de          -> tela para onde voltar depois do login/cadastro
+//    onNavegar   -> troca de tela do App
+function FormularioInscricao({ eventoId, esgotado, aoInscrever, de = "agenda", onNavegar }) {
+  const { usuario } = useSessao(); // NOVO (Aula 12): null para o visitante
   const [erros, setErros] = useState([]); // mensagens vindas da API
   const [confirmacao, setConfirmacao] = useState(""); // aviso de sucesso
   const [enviando, setEnviando] = useState(false); // trava o botão
-
-  // a mesma função genérica da Aula 9: o name diz qual campo mudou
-  function alterarCampo(e) {
-    const { name, value } = e.target;
-    setForm({ ...form, [name]: value });
-  }
+  // SAIU (Aula 12): o estado form e a função alterarCampo — não há o que digitar
 
   async function enviar(e) {
     e.preventDefault(); // sem isto, o navegador recarrega a página
@@ -28,15 +27,47 @@ function FormularioInscricao({ eventoId, esgotado, aoInscrever }) {
     setErros([]); // cada envio começa sem os avisos do envio anterior
     setConfirmacao("");
     try {
-      const inscricao = await inscrever(eventoId, form); // 201
-      setConfirmacao(`Inscrição confirmada: ${inscricao.nome} (${inscricao.email}).`);
-      setForm(INSCRICAO_VAZIA); // limpa a ficha para a próxima pessoa
+      await inscrever(eventoId); // ALTERADO (Aula 12): sem corpo — o token diz quem é
+      // ALTERADO (Aula 12): o nome e o e-mail vêm da sessão, não da resposta
+      setConfirmacao(`Inscrição confirmada: ${usuario.nome} (${usuario.email}).`);
       aoInscrever(); // avisa o pai: é ele quem guarda as vagas do evento
     } catch (erro) {
-      setErros(mensagensDeErro(erro)); // 400, 404, 409 ou API fora do ar
+      setErros(mensagensDeErro(erro)); // 404, 409 ou API fora do ar
     } finally {
       setEnviando(false); // a página continua a mesma: sempre destrava
     }
+  }
+
+  // NOVO (Aula 12): o que aparece no lugar da ficha, em três casos
+  let conteudo;
+  if (esgotado) {
+    // 1. sem vagas: o aviso (como na Aula 10)
+    conteudo = (
+      <p className="esgotado">
+        Vagas esgotadas: as inscrições para este evento estão encerradas.
+      </p>
+    );
+  } else if (!usuario) {
+    // 2. visitante: o convite — o `de` traz a pessoa de volta depois do login
+    conteudo = (
+      <p className="convite-login">
+        <button type="button" className="link" onClick={() => onNavegar("login", de)}>Entre</button> ou{" "}
+        <button type="button" className="link" onClick={() => onNavegar("cadastro", de)}>crie a sua conta</button>{" "}
+        para se inscrever neste evento.
+      </p>
+    );
+  } else {
+    // 3. logado: um botão — a ficha não tem campos
+    conteudo = (
+      <form className="formulario formulario-inscricao" onSubmit={enviar}>
+        <p className="inscricao-quem">
+          Você será inscrito como <strong>{usuario.nome}</strong> ({usuario.email}).
+        </p>
+        <button type="submit" className="botao" disabled={enviando}>
+          {enviando ? "Enviando..." : "Confirmar inscrição"}
+        </button>
+      </form>
+    );
   }
 
   return (
@@ -50,38 +81,7 @@ function FormularioInscricao({ eventoId, esgotado, aoInscrever }) {
           ))}
         </ul>
       )}
-
-      {/* ternário: sem vagas, o aviso; com vagas, a ficha */}
-      {esgotado ? (
-        <p className="esgotado">
-          Vagas esgotadas: as inscrições para este evento estão encerradas.
-        </p>
-      ) : (
-        <form className="formulario formulario-inscricao" onSubmit={enviar}>
-          <label>
-            Nome
-            <input
-              name="nome"
-              value={form.nome}
-              onChange={alterarCampo}
-              required
-            />
-          </label>
-          <label>
-            E-mail
-            <input
-              type="email"
-              name="email"
-              value={form.email}
-              onChange={alterarCampo}
-              required
-            />
-          </label>
-          <button type="submit" className="botao" disabled={enviando}>
-            {enviando ? "Enviando..." : "Confirmar inscrição"}
-          </button>
-        </form>
-      )}
+      {conteudo}
     </>
   );
 }
